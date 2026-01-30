@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flirt Effortlessly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(48px, 11vw, 120px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 560px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Principle Sections */
+        .principle {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .principle-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .principle-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .principle-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .principle-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .principle-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .principle-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .principle h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .principle p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .principle strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .principle em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Technique Box */
+        .technique-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .technique-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .technique-content {
+            padding: 20px 26px 26px;
+        }
+
+        .technique-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .technique-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .technique-item .bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .technique-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            padding-top: 2px;
+        }
+
+        /* Result Box */
+        .result-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .result-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .result-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .principle-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>NATURAL CHEMISTRY</span>
+        </div>
+        <h1><span class="accent">FLIRT<br>EFFORTLESSLY</span></h1>
+        <p class="hero-sub">Stop overthinking every word. Three principles that make flirting feel natural, fun, and completely stress-free while creating undeniable chemistry.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>You overthink everything. Should you say this? Is that too forward? What if she thinks you're weird? By the time you've analyzed the perfect thing to say, the moment's gone and she's moved on. Flirting feels like walking a tightrope—one wrong word and you blow it. So you play it safe, stay boring, and get friendzoned while confident men say whatever comes to mind and create instant chemistry.</p>
+            <p>These three principles eliminate the mental gymnastics. They make flirting effortless because you stop trying to be perfect and start being playful. No more scripted lines. No more paralysis by analysis. Just natural, flowing conversation that creates attraction automatically. When you stop overthinking and embrace these principles, flirting becomes the easiest part of dating—because it's just fun instead of high-stakes performance anxiety. This is how natural flirts operate. Now you can too.</p>
+        </section>
+
+        <section class="principle">
+            <div class="principle-bg">01</div>
+            <div class="principle-content">
+                <div class="principle-header">
+                    <div class="principle-num"><span>01</span></div>
+                    <span class="principle-tag">PRINCIPLE ONE</span>
+                </div>
+                <h2>TEASE PLAYFULLY—NOTICE CONTRADICTIONS AND CALL THEM OUT</h2>
+                <p>Most men compliment endlessly or stay neutral to avoid offense. This creates zero chemistry. <strong>Men who flirt effortlessly tease playfully—they notice funny contradictions, exaggerations, or quirks and call them out with humor and warmth.</strong></p>
+                <p>Teasing creates tension and shows you're not intimidated by her. You're treating her like a friend you're comfortable challenging—not a goddess you're terrified to upset. <em>The playfulness is key. You're not being mean—you're being observant and funny. This balance creates attraction because it's rare.</em></p>
+                <p>Every woman has contradictions in her profile, stories, or behavior. She says she's adventurous but every photo is at brunch. She claims to be spontaneous but plans everything meticulously. Notice these, point them out lightheartedly, and watch her engage enthusiastically to defend or explain herself.</p>
+                <div class="technique-box">
+                    <h3>HOW TO TEASE EFFORTLESSLY</h3>
+                    <div class="technique-content">
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>"You say you love adventure but I see exactly zero dirt or mountains in any of these photos."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>"'Spontaneous' is a wild claim for someone who definitely color-codes their calendar."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>"Low maintenance but you have opinions about literally everything. Sure. Totally believable."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>"You're telling me you 'just threw this together'? Absolutely not. This took planning."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>"Says she's easygoing. Has very specific thoughts on the correct way to fold towels."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>"Coffee snob AND taco enthusiast? Pick a personality. You can't have both."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-box">
+                    <h3>WHAT THIS CREATES</h3>
+                    <p>Instant chemistry through playful friction. She laughs, defends herself, or teases back—all forms of engagement that build attraction. You're not boring her with endless validation. You're creating fun tension that makes conversations memorable. Playful teasing separates you from every other guy who's too afraid to challenge her at all.</p>
+                </div>
+            </div>
+        </principle>
+
+        <section class="principle">
+            <div class="principle-bg">02</div>
+            <div class="principle-content">
+                <div class="principle-header">
+                    <div class="principle-num"><span>02</span></div>
+                    <span class="principle-tag">PRINCIPLE TWO</span>
+                </div>
+                <h2>MAKE BOLD ASSUMPTIONS—STATE OBSERVATIONS AS CONFIDENT FACTS</h2>
+                <p>Insecure men ask endless questions. "What do you do for fun?" "Where are you from?" "What kind of music do you like?" Boring interrogations that feel like work. <strong>Men who flirt effortlessly make bold assumptions—they observe something and state it confidently, forcing her to correct or confirm.</strong></p>
+                <p>Assumptions are inherently playful. You're making educated guesses about her personality, habits, or preferences based on small details. <em>When you're slightly wrong, she corrects you playfully. When you're exactly right, she's impressed you read her so accurately. Either outcome creates engagement.</em></p>
+                <p>This eliminates boring questions entirely. Instead of asking about her interests, you assume based on what you observe. This shows you're actually paying attention—and confident enough to state your observations without hedging or seeking permission.</p>
+                <div class="technique-box">
+                    <h3>HOW TO MAKE BOLD ASSUMPTIONS</h3>
+                    <div class="technique-content">
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>"You're definitely the friend everyone calls at 2am when things get weird."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>"I'm getting strong 'plans spontaneous trips then researches every detail' energy from you."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>"You strike me as someone who has very specific opinions about how things should be done."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>"I bet you're the type who says they're not competitive then absolutely destroys everyone at games."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>"You definitely have a signature drink order that baristas either love or secretly hate making."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>"Let me guess—you're either an oldest child or an only child. The confidence gives it away."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-box">
+                    <h3>WHAT THIS CREATES</h3>
+                    <p>Immediate engagement without boring questions. She has to respond to confirm, deny, or add nuance to your assumptions. This proves you're observant and confident—both attractive qualities. Questions make her do work. Assumptions create fun exchanges where she's eager to explain herself or marvel at how accurately you read her.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="principle">
+            <div class="principle-bg">03</div>
+            <div class="principle-content">
+                <div class="principle-header">
+                    <div class="principle-num"><span>03</span></div>
+                    <span class="principle-tag">PRINCIPLE THREE</span>
+                </div>
+                <h2>USE EXAGGERATION FOR HUMOR—TAKE THINGS TO ABSURD EXTREMES</h2>
+                <p>Serious conversations are forgettable. When you respond to everything literally and straightforwardly, there's no personality or humor. <strong>Men who flirt effortlessly exaggerate everything—they take normal statements to ridiculous extremes purely for entertainment value.</strong></p>
+                <p>Exaggeration is inherently playful and shows you don't take everything seriously. She says she likes coffee—you accuse her of being a full-blown addict who can't function without it. <em>The absurdity makes her laugh and creates a fun, relaxed dynamic where nothing is too serious.</em></p>
+                <p>This eliminates pressure from conversations. You're not trying to impress her with sophisticated responses. You're having fun by being absurd. This relaxed playfulness is magnetic because most men are so desperate to seem impressive that they're completely humorless and boring.</p>
+                <div class="technique-box">
+                    <h3>HOW TO USE EXAGGERATION</h3>
+                    <div class="technique-content">
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>Her: "I love coffee." You: "So you're a full addict. Can't speak until the third cup. Got it."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>Her: "I like traveling." You: "You've been to every country twice and judge people who haven't left their hometown."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>Her: "I enjoy reading." You: "Translation: you've read every book ever written and judge incorrect Harry Potter opinions."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>Her: "I'm into fitness." You: "So you wake up at 4am, meal prep for the week, and judge everyone at brunch."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>Her: "I love my dog." You: "Your dog has an Instagram with more followers than me and eats better than I do."</p>
+                        </div>
+                        <div class="technique-item">
+                            <div class="bullet">✓</div>
+                            <p>Her: "I like cooking." You: "So you're basically a chef. Secret menu. Michelin stars. The whole thing."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="result-box">
+                    <h3>WHAT THIS CREATES</h3>
+                    <p>Laughter and relaxation. She knows you're being absurd, which makes her comfortable being herself around you. You're not taking things too seriously, which means she doesn't have to either. This playful exaggeration creates chemistry through humor—and humor is one of the fastest routes to attraction. You become the fun guy, not the boring interview guy.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Three principles that make flirting effortless. Tease playfully—notice contradictions and call them out with humor and warmth, create fun tension through observation. Make bold assumptions—state observations as confident facts, force engagement without boring questions. Use exaggeration for humor—take things to absurd extremes, create laughter and relaxation through playfulness. Stop overthinking. Start having fun. Flirt effortlessly.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Master Natural, Effortless Attraction?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—the complete system that transforms awkward interactions into natural chemistry that feels completely effortless.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
